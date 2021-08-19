@@ -1,12 +1,12 @@
 <?php
 /*
 Plugin Name: FDP Debug
-Description: It helps in the debugging of Freesoul Deactivate Plugins. It works only with Freesoul Deactivate Plugins v > 1.8.8.7.
+Description: It helps in the debugging of Freesoul Deactivate Plugins. It works only with Freesoul Deactivate Plugins v >= 1.8.8.7.
 Text Domain: fdp-debug
 Domain Path: /languages/
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com
-Version: 0.0.1
+Version: 0.0.2
 */
 /*  This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -62,8 +62,15 @@ function eos_dp_debug_print_disabled_plugins(){
 	}
 	$console['FDP MU PLUGIN VERSION:'] = esc_attr( $mu_version );
 	$console['FDP VERSION'] = esc_attr( $plugin_version );
+	$console['REQUEST ACTION'] = isset( $_REQUEST['action'] ) ? esc_attr( $_REQUEST['action'] ) : 'false';
+	$console['FDP_REMOVE_FILTERS_BEFORE_FIRST_PLUGIN'] = FDP_REMOVE_FILTERS_BEFORE_FIRST_PLUGIN ? 'true' : 'false';
+	$console['WP_CLI'] = defined( 'WP_CLI' ) ? 'true' : 'false';
+	$console['WP_SANDBOX_SCRAPING'] = defined( 'WP_SANDBOX_SCRAPING' ) ? 'true' : 'false';
+	$console['DOING_AJAX'] = defined( 'DOING_AJAX' ) ? 'true' : 'false';
+	$console['EOS_DP_URL_APPLY_ON_SEARCH'] = defined( 'EOS_DP_URL_APPLY_ON_SEARCH' ) ? EOS_DP_URL_APPLY_ON_SEARCH : 'false';
+	$console['SERVER'] = isset( $_SERVER['HTTP_HOST'] ) && isset( $_SERVER['REQUEST_URI'] ) ? 'true' : 'false';
 	$console['WORDPRESS VERSION'] = esc_attr( get_bloginfo( 'version' ) );
-	$console['MULTISITE'] = esc_attr( is_multisite() );
+	$console['MULTISITE'] = is_multisite() ? 'true' : 'false';
 	if( isset( $_SERVER['SERVER_SOFTWARE'] ) ){
 		$console['SERVER SOFTWARE'] = esc_attr( $_SERVER['SERVER_SOFTWARE'] );
 	}
@@ -100,7 +107,7 @@ function eos_dp_debug_print_disabled_plugins(){
 		'eos_dp_by_admin_url'
 	) as $additional_option){
 		if( in_array( $additional_option,$_REQUEST ) && 'true' === $_REQUEST[$additional_option] ){
-			$options = $additional_option;
+			$options[] = $additional_option;
 		}
 	}
 	require_once ABSPATH.'/wp-admin/includes/class-wp-site-health.php';
