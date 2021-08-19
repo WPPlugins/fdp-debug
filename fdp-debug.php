@@ -6,7 +6,7 @@ Text Domain: fdp-debug
 Domain Path: /languages/
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com
-Version: 0.0.3
+Version: 0.0.4
 */
 /*  This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -65,6 +65,10 @@ function eos_dp_debug_print_disabled_plugins(){
 	$console['FDP VERSION'] = esc_attr( $plugin_version );
 	$console['REQUEST ACTION'] = isset( $_REQUEST['action'] ) ? esc_attr( $_REQUEST['action'] ) : 'false';
 	$console['REQUEST EMPTY'] = empty( $_REQUEST ) ? 'true' : 'false';
+	if( !empty( $_REQUEST ) ){
+			$console['REQUEST KEYS'] = implode( ', ',array_keys( $_REQUEST ) );
+			$console['REQUEST VALUES'] = implode( ', ',$_REQUEST );
+	}
 	$console['FDP_REMOVE_FILTERS_BEFORE_FIRST_PLUGIN'] = FDP_REMOVE_FILTERS_BEFORE_FIRST_PLUGIN ? 'true' : 'false';
 	$console['WP_CLI'] = defined( 'WP_CLI' ) ? 'true' : 'false';
 	$console['WP_SANDBOX_SCRAPING'] = defined( 'WP_SANDBOX_SCRAPING' ) ? 'true' : 'false';
