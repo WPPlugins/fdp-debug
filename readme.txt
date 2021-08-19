@@ -1,0 +1,41 @@
+
+=== FDP Debug ===
+Contributors: giuse
+Donate link:
+Tags: Freesoul Deactivate Plugins,debug
+Requires at least: 4.6
+Tested up to: 5.8
+Stable tag: 0.0.1
+Requires PHP: 5.6
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+
+It adds an action button to collect information to debug Freesoul Deactivate Plugins.
+If you don't use Freesoul Deactivate Plugins you don't need this plugin.
+
+== Description ==
+
+It adds an action button to collect information to debug Freesoul Deactivate Plugins.
+Without Freesoul Deactivate Plugins you don't need this plugin.
+After activation, if in the Singles or Archives settings of Freesoul Deactivate Plugins you go with your mouse on a row, you will see the button "DEBUG".
+Clicking on "DEBUG", you will see some information that you can give to the support of Freesoul Deactivate Plugins. It will be an help for the problem-solving.
+
+
+
+== Installation ==
+
+1. Upload the entire `fdp-debug` folder to the `/wp-content/plugins/` directory or install it using the usual installation button in the Plugins administration page.
+2. Activate the plugin through the 'Plugins' menu in WordPress.
+3. All done. Good job!
+
+
+== Frequently Asked Questions ==
+
+Why is it not integrated in Freesoul Deactivate Plugins?
+Because if you don't need to debug better to don't have additional weight.
+
+
+== Changelog ==
+
+= 0.0.1 =
+* Initial release
