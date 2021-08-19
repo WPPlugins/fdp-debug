@@ -6,7 +6,7 @@ Text Domain: fdp-debug
 Domain Path: /languages/
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com
-Version: 0.0.2
+Version: 0.0.3
 */
 /*  This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -27,6 +27,7 @@ add_action( 'wp_footer','eos_dp_debug_print_disabled_plugins',999999999999 );
 //Add information to the console to debug Freesoul Deactivate Plugins
 function eos_dp_debug_print_disabled_plugins(){
 	if( !isset( $_GET['show_disabled_plugins'] ) ) return;
+	unset( $_REQUEST['show_disabled_plugins'] );
 	$popup = 'popup' === $_GET['show_disabled_plugins'];
 	$mu_plugins = wp_get_mu_plugins();
 	$active_plugins = (array) get_option( 'active_plugins', array() );
@@ -63,6 +64,7 @@ function eos_dp_debug_print_disabled_plugins(){
 	$console['FDP MU PLUGIN VERSION:'] = esc_attr( $mu_version );
 	$console['FDP VERSION'] = esc_attr( $plugin_version );
 	$console['REQUEST ACTION'] = isset( $_REQUEST['action'] ) ? esc_attr( $_REQUEST['action'] ) : 'false';
+	$console['REQUEST EMPTY'] = empty( $_REQUEST ) ? 'true' : 'false';
 	$console['FDP_REMOVE_FILTERS_BEFORE_FIRST_PLUGIN'] = FDP_REMOVE_FILTERS_BEFORE_FIRST_PLUGIN ? 'true' : 'false';
 	$console['WP_CLI'] = defined( 'WP_CLI' ) ? 'true' : 'false';
 	$console['WP_SANDBOX_SCRAPING'] = defined( 'WP_SANDBOX_SCRAPING' ) ? 'true' : 'false';
