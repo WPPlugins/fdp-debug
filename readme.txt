@@ -3,8 +3,8 @@ Contributors: giuse
 Donate link:
 Tags: Freesoul Deactivate Plugins,debug
 Requires at least: 4.6
-Tested up to: 5.8
-Stable tag: 0.0.4
+Tested up to: 6.1
+Stable tag: 0.0.5
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -35,6 +35,9 @@ Because if you don't need to debug better to don't have additional weight.
 
 
 == Changelog ==
+
+= 0.0.4 =
+* Fix: URL not showing in the case of Custom URLs
 
 = 0.0.4 =
 * Added: reqquest keys and values if any

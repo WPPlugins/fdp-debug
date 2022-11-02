@@ -6,7 +6,7 @@ Text Domain: fdp-debug
 Domain Path: /languages/
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com
-Version: 0.0.4
+Version: 0.0.5
 */
 /*  This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -256,7 +256,27 @@ function eos_dp_debug_print_disabled_plugins(){
 		}
 		foreach( $options as $option ){ ?>
 		<h2><?php echo $option; ?></h2>
-		<?php echo eos_dp_debug_tablelize( get_site_option( $option ) );
+		<?php
+			if( 'eos_post_types_plugins' === $option ){
+				$pts = get_site_option( $option );
+				echo '<table>';
+				echo '<tbody>';
+				echo '<tr>';
+				echo '<th>'.__( 'Post type','fdp-debug' ).'</th>';
+				echo '<th>'.__( 'Array','fdp-debug' ).'</th>';
+				echo '</tr>';
+				foreach( $pts as $ptk => $ptA ){
+					echo '<tr>';
+					echo '<td>'.$ptk.'</td>';
+					echo '<td><div style="margin-bottom:16px">'.esc_html( print_r( $ptA,true ) ).'</div></td>';
+					echo '</tr>';
+				}
+				echo '</tbody>';
+				echo '</table>';
+			}
+			else{
+				echo eos_dp_debug_tablelize( get_site_option( $option ) );
+			}
 		}
 		global $eos_dp_debug;
 		if( isset( $GLOBALS['eos_dp_debug'] ) ){
@@ -270,8 +290,11 @@ function eos_dp_debug_print_disabled_plugins(){
 		}
 		?>
 		</div>
+		<div style="position:fixed;bottom:40px;margin:0 20px"><a id="fdp-download-html" class="button" href="<?php echo esc_url( $_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI'] ); ?>" download="FDP-debug.html"><?php _e( 'Download','fdp-debug' ); ?></a></div>
 	</div>
-	<script>document.body.innerHTML = document.getElementById('fdp-debug-popup').innerHTML;document.getElementsByTagName('html')[0] = "0px";</script>
+	<script>
+	document.body.innerHTML = document.getElementById('fdp-debug-popup').innerHTML;document.getElementsByTagName('html')[0] = "0px";
+	</script>
 	<?php
 	}
 }
@@ -296,7 +319,7 @@ function eos_dp_debug_tablelize( $arr ){
 						$output .= '<strong style="color:#000 !important">'.esc_html( $k ).': </strong>'.esc_html( $v ).'<br />';
 					}
 					else{
-						$output .= '<a href="'.esc_url( $v ).'" target="_blank"  style="color:#000 !important">'.esc_html( $k ).'</a><br />';
+						$output .= '<a href="'.esc_url( $v ).'" target="_blank"  style="color:#000 !important">'.esc_html( $v ).'</a><br />';
 					}
 				}
 			}
