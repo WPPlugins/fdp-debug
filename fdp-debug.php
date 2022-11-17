@@ -7,7 +7,6 @@ Domain Path: /languages/
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com
 Version: 0.0.6
-Requires Plugins: freesoul-deactivate-plugins
 */
 /*  This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by

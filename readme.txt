@@ -1,10 +1,9 @@
 === FDP Debug ===
 Contributors: giuse
-Donate link: buymeacoffee.com/josem
 Donate link:
 Tags: Freesoul Deactivate Plugins,debug
 Requires at least: 4.6
-Tested up to: 7.2
+Tested up to: 6.1
 Stable tag: 0.0.6
 Requires PHP: 5.6
 License: GPLv2 or later
@@ -33,12 +32,6 @@ Clicking on "DEBUG", you will see some information that you can give to the supp
 
 Why is it not integrated in Freesoul Deactivate Plugins?
 Because if you don't need to debug better to don't have additional weight.
-
-
-== Backend Speed Optimization ==
-
-Advanced backend optimization to speed up your WordPress admin area.
-Read <a href="https://josemortellaro.com/backend-speed-optimization/">Backend Speed Optimization Service</a> for more information.
 
 
 == Changelog ==
