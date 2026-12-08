@@ -6,7 +6,8 @@ Text Domain: fdp-debug
 Domain Path: /languages/
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com
-Version: 0.0.5
+Version: 0.0.6
+Requires Plugins: freesoul-deactivate-plugins
 */
 /*  This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -348,7 +349,7 @@ function eos_dp_debug_action_link(){
 	?>
 	<a data-page_speed_insights="false" title="<?php esc_html_e( 'Display debugging information on this page.','fdp-debug' ); ?>" href="<?php echo esc_url( $url ); ?>" target="_blank">
 		<span class="button">
-			<span class="eos-dp-debug"><?php esc_html_e( 'Debug','fdp-debug' ); ?></span>
+			<span class="eos-dp-debug" style="color:#253042"><?php esc_html_e( 'Debug','fdp-debug' ); ?></span>
 		</span>
 	</a>
 	<?php
